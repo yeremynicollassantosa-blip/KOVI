@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOVI — Good Coffee, Good Mood</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f8f4ec;
+      --brown: #51372b;
+      --dark: #30231d;
+      --caramel: #b77b50;
+      --white: #fffdf9;
+      --muted: #8b8179;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248,244,236,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e9dfd2;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--brown);
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    nav a {
+      color: var(--brown);
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: auto;
+      padding: 90px 24px 80px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .eyebrow {
+      color: var(--caramel);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.12;
+      color: var(--brown);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 450px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .primary-btn {
+      display: inline-block;
+      background: var(--brown);
+      color: white;
+      padding: 14px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      border: none;
+      transition: .25s;
+    }
+
+    .primary-btn:hover {
+      background: var(--caramel);
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      background: #eadcc9;
+      border-radius: 48% 48% 20px 20px;
+      min-height: 370px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 310px;
+      object-fit: contain;
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 65px 24px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 38px;
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--white);
+      padding: 16px;
+      border-radius: 18px;
+      transition: .25s;
+      border: 1px solid #eee5da;
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 12px 30px rgba(70,45,30,.09);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: contain;
+      background: #f3eee6;
+      border-radius: 13px;
+      margin-bottom: 15px;
+    }
+
+    .product-card h3 {
+      font-size: 17px;
+      color: var(--brown);
+      margin-bottom: 7px;
+    }
+
+    .price {
+      color: var(--caramel);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .stock {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 13px;
+    }
+
+    .add-btn {
+      width: 100%;
+      border: none;
+      border-radius: 25px;
+      padding: 11px;
+      background: var(--brown);
+      color: white;
+      transition: .2s;
+    }
+
+    .add-btn:hover {
+      background: var(--caramel);
+    }
+
+    .add-btn:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+
+    .cart-section {
+      background: #eee5d9;
+      padding: 65px 24px;
+    }
+
+    .cart-inner {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .cart-inner h2 {
+      font-family: "Playfair Display", serif;
+      color: var(--brown);
+      font-size: 34px;
+      margin-bottom: 25px;
+    }
+
+    .cart-list {
+      background: var(--white);
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    .empty-cart {
+      color: var(--muted);
+      text-align: center;
+      padding: 25px 0;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee5da;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-info {
+      flex: 1;
+    }
+
+    .cart-info h3 {
+      color: var(--brown);
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .cart-info p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quantity button {
+      border: none;
+      background: #eee5d9;
+      color: var(--brown);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 700;
+    }
+
+    .quantity span {
+      min-width: 15px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 22px;
+      margin-top: 10px;
+      border-top: 1px solid #e5d9ca;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px;
+      border: none;
+      border-radius: 30px;
+      background: #258b58;
+      color: white;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .checkout-btn:hover {
+      background: #176c42;
+    }
+
+    .checkout-btn:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--white);
+      border: 1px solid #eee5da;
+      border-radius: 16px;
+      padding: 25px;
+    }
+
+    .info-card h3 {
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 55px;
+      }
+
+      .hero-image {
+        min-height: 280px;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      nav {
+        padding: 12px 16px;
+      }
+
+      nav a {
+        margin-left: 10px;
+        font-size: 12px;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+
+      .products {
+        gap: 12px;
+      }
+
+      .product-card {
+        padding: 10px;
+      }
+
+      .product-card img {
+        height: 140px;
+      }
+
+      .product-card h3 {
+        font-size: 14px;
+      }
+
+      .cart-item {
+        flex-wrap: wrap;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <div class="brand">
+        <img src="images/logo-kovi.png" alt="Logo KOVI">
+        KOVI
+      </div>
+
+      <div>
+        <a href="#menu">Menu</a>
+        <a href="#cart">Cart</a>
+        <a href="#info">Info</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Welcome to KOVI</div>
+        <h1>Good Coffee,<br>Good Mood.</h1>
+        <p>
+          Temani hari sekolahmu dengan secangkir kopi favorit.
+          Dibuat dengan rasa yang pas untuk menemani aktivitasmu.
+        </p>
+        <a href="#menu" class="primary-btn">Explore Our Menu</a>
+      </div>
+
+      <div class="hero-image">
+        <img src="images/logo-kovi.png" alt="KOVI Coffee">
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading">
+        <h2>Our Menu</h2>
+        <p>Choose your favorite coffee.</p>
+      </div>
+
+      <div class="products" id="product-list"></div>
+    </section>
+
+    <section class="cart-section" id="cart">
+      <div class="cart-inner">
+        <h2>Your Cart</h2>
+
+        <div class="cart-list">
+          <div id="cart-items">
+            <p class="empty-cart">Keranjang kamu masih kosong.</p>
+          </div>
+
+          <div class="cart-total">
+            <span>Total</span>
+            <span id="cart-total">Rp0</span>
+          </div>
+
+          <button class="checkout-btn" id="checkout-btn" onclick="checkout()" disabled>
+            Checkout via WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="info">
+      <div class="section-heading">
+        <h2>Pickup Information</h2>
+        <p>Order first, pick up at school.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Pickup Location</h3>
+          <p>Kantin Sekolah Anglo<br>Lippo Cikarang</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Pickup Time</h3>
+          <p>
+            Break: 10:30 WIB<br>
+            Lunch: 13:05 WIB
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Payment</h3>
+          <p>
+            GoPay<br>
+            0851-9433-3275
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>How to Order</h3>
+          <p>
+            Pilih menu, masukkan jumlah pesanan,
+            lalu checkout melalui WhatsApp.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 KOVI Coffee. Good Coffee, Good Mood.
+  </footer>
+
+  <script>
+    // =====================================
+    // PENGATURAN PRODUK DAN STOK
+    // Ubah angka stock untuk mengatur stok.
+    // =====================================
+
+    const products = {
+      americano: {
+        name: "Americano",
+        price: 8000,
+        stock: 5,
+        image: "images/americano.png"
+      },
+
+      cappuccino: {
+        name: "Cappuccino",
+        price: 11000,
+        stock: 5,
+        image: "images/cappucino.png"
+      },
+
+      aren: {
+        name: "Aren Latte",
+        price: 13000,
+        stock: 5,
+        image: "images/aren-latte.png"
+      },
+
+      butterscotch: {
+        name: "Butterscotch Latte",
+        price: 15000,
+        stock: 5,
+        image: "images/butterscotch.png"
+      }
+    };
+
+    // Nomor WhatsApp KOVI
+    const whatsappNumber = "6285194333275";
+
+    // Keranjang belanja
+    let cart = {};
+
+    function formatRupiah(number) {
+      return "Rp" + number.toLocaleString("id-ID");
+    }
+
+    // Menampilkan produk
+    function renderProducts() {
+      const productList = document.getElementById("product-list");
+
+      productList.innerHTML = "";
+
+      for (const id in products) {
+        const product = products[id];
+
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        card.innerHTML = `
+          <img
+            src="${product.image}"
+            alt="${product.name}"
+            onerror="this.style.display='none'"
+          >
+
+          <h3>${product.name}</h3>
+
+          <p class="price">${formatRupiah(product.price)}</p>
+
+          <p class="stock" id="stock-${id}">
+            Stok tersedia: ${product.stock}
+          </p>
+
+          <button
+            class="add-btn"
+            id="add-${id}"
+            onclick="addToCart('${id}')"
+            ${product.stock === 0 ? "disabled" : ""}
+          >
+            ${product.stock === 0 ? "Sold Out" : "Add to Cart"}
+          </button>
+        `;
+
+        productList.appendChild(card);
+      }
+    }
+
+    // Tambah produk ke keranjang
+    function addToCart(id) {
+      const product = products[id];
+      const currentQuantity = cart[id] || 0;
+
+      if (currentQuantity >= product.stock) {
+        alert("Jumlah pesanan sudah mencapai batas stok!");
+        return;
+      }
+
+      cart[id] = currentQuantity + 1;
+
+      renderCart();
+      renderStock();
+    }
+
+    // Ubah jumlah produk
+    function changeQuantity(id, amount) {
+      const currentQuantity = cart[id] || 0;
+      const newQuantity = currentQuantity + amount;
+
+      if (newQuantity <= 0) {
+        delete cart[id];
+      } else if (newQuantity <= products[id].stock) {
+        cart[id] = newQuantity;
+      } else {
+        alert("Stok produk tidak mencukupi!");
+        return;
+      }
+
+      renderCart();
+      renderStock();
+    }
+
+    // Tampilkan stok terbaru
+    function renderStock() {
+      for (const id in products) {
+        const product = products[id];
+        const remaining = product.stock - (cart[id] || 0);
+
+        const stockElement = document.getElementById("stock-" + id);
+        const addButton = document.getElementById("add-" + id);
+
+        if (stockElement) {
+          stockElement.textContent = "Stok tersedia: " + remaining;
+        }
+
+        if (addButton) {
+          addButton.disabled = remaining <= 0;
+          addButton.textContent = remaining <= 0
+            ? "Stok Habis"
+            : "Add to Cart";
+        }
+      }
+    }
+
+    // Tampilkan isi keranjang
+    function renderCart() {
+      const cartItems = document.getElementById("cart-items");
+      const totalElement = document.getElementById("cart-total");
+      const checkoutButton = document.getElementById("checkout-btn");
+
+      cartItems.innerHTML = "";
+
+      let total = 0;
+      let hasItems = false;
+
+      for (const id in cart) {
+        const quantity = cart[id];
+
+        if (quantity <= 0) continue;
+
+        hasItems = true;
+
+        const product = products[id];
+        const subtotal = product.price * quantity;
+
+        total += subtotal;
+
+        const item = document.createElement("div");
+        item.className = "cart-item";
+
+        item.innerHTML = `
+          <div class="cart-info">
+            <h3>${product.name}</h3>
+            <p>
+              ${formatRupiah(product.price)} × ${quantity}
+            </p>
+            <p><strong>${formatRupiah(subtotal)}</strong></p>
+          </div>
+
+          <div class="quantity">
+            <button onclick="changeQuantity('${id}', -1)">−</button>
+            <span>${quantity}</span>
+            <button onclick="changeQuantity('${id}', 1)">+</button>
+          </div>
+        `;
+
+        cartItems.appendChild(item);
+      }
+
+      if (!hasItems) {
+        cartItems.innerHTML =
+          '<p class="empty-cart">Keranjang kamu masih kosong.</p>';
+      }
+
+      totalElement.textContent = formatRupiah(total);
+      checkoutButton.disabled = !hasItems;
+    }
+
+    // Checkout melalui WhatsApp
+    function checkout() {
+      const ids = Object.keys(cart);
+
+      if (ids.length === 0) {
+        alert("Keranjang masih kosong!");
+        return;
+      }
+
+      let message = "Halo KOVI! Saya ingin memesan:\n\n";
+      let total = 0;
+
+      for (const id of ids) {
+        const product = products[id];
+        const quantity = cart[id];
+
+        if (quantity > product.stock) {
+          alert("Stok " + product.name + " tidak mencukupi.");
+          return;
+        }
+
+        const subtotal = product.price * quantity;
+        total += subtotal;
+
+        message +=
+          product.name +
+          " x" + quantity +
+          " = " + formatRupiah(subtotal) +
+          "\n";
+      }
+
+      message += "\nTotal: " + formatRupiah(total);
+
+      message +=
+        "\n\nLokasi pickup: Kantin Sekolah Anglo, Lippo Cikarang" +
+        "\nWaktu pickup: Break 10:30 WIB / Lunch 13:05 WIB" +
+        "\n\nMohon konfirmasi pesanan saya. Terima kasih!";
+
+      const whatsappURL =
+        "https://wa.me/" +
+        whatsappNumber +
+        "?text=" +
+        encodeURIComponent(message);
+
+      window.open(whatsappURL, "_blank");
+    }
+
+    // Jalankan saat halaman dibuka
+    renderProducts();
+    renderCart();
+  </script>
+
+</body>
+</html>
